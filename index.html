@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toninho Oficina Mecânica | Desde 1983 - Pantanal, Florianópolis</title>
+    <meta name="description" content="Oficina mecânica de confiança no Pantanal há 42 anos. Mecânica geral, diagnóstico eletrônico, freios, suspensão, motor. Ligue: (48) 3234-2448.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --orange: #F97316;
+            --orange-dark: #EA580C;
+            --orange-light: #FFF7ED;
+            --dark: #1C1917;
+            --dark-800: #292524;
+            --dark-700: #44403C;
+            --white: #FFFFFF;
+            --gray-50: #FAFAF9;
+            --gray-100: #F5F5F4;
+            --gray-400: #A8A29E;
+            --gray-600: #57534E;
+            --yellow: #FBBF24;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Barlow', sans-serif; color: var(--dark); line-height: 1.6; overflow-x: hidden; }
+        img { max-width: 100%; height: auto; display: block; }
+        a { text-decoration: none; color: inherit; }
+
+        /* NAV */
+        .nav { position: fixed; top: 0; width: 100%; z-index: 100; padding: 1rem 2rem; transition: all 0.3s; }
+        .nav.scrolled { background: rgba(28,25,23,0.97); backdrop-filter: blur(10px); box-shadow: 0 2px 20px rgba(0,0,0,0.3); }
+        .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .nav-logo { font-family: 'Barlow Condensed', sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--white); text-transform: uppercase; letter-spacing: 1px; }
+        .nav-logo span { color: var(--orange); }
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-links a { color: rgba(255,255,255,0.85); font-size: 0.9rem; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--orange); }
+        .nav-cta { background: var(--orange); color: var(--white) !important; padding: 0.6rem 1.5rem; border-radius: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; transition: all 0.3s; }
+        .nav-cta:hover { background: var(--orange-dark); transform: translateY(-2px); }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .hamburger span { width: 25px; height: 3px; background: var(--white); transition: all 0.3s; border-radius: 2px; }
+
+        /* HERO */
+        .hero { position: relative; min-height: 100vh; display: flex; align-items: center; }
+        .hero-bg { position: absolute; inset: 0; }
+        .hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to right, rgba(28,25,23,0.92) 0%, rgba(28,25,23,0.7) 50%, rgba(28,25,23,0.3) 100%); }
+        .hero-content { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: 8rem 2rem 4rem; }
+        .hero-tag { display: inline-block; background: var(--orange); color: var(--white); padding: 0.4rem 1rem; border-radius: 4px; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.5rem; }
+        .hero h1 { font-family: 'Barlow Condensed', sans-serif; font-size: 4rem; color: var(--white); line-height: 1.05; margin-bottom: 1.5rem; max-width: 600px; text-transform: uppercase; }
+        .hero h1 em { font-style: normal; color: var(--orange); }
+        .hero p { font-size: 1.15rem; color: rgba(255,255,255,0.8); max-width: 500px; margin-bottom: 2rem; }
+        .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn-orange { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--orange); color: var(--white); padding: 1rem 2rem; border-radius: 8px; font-weight: 700; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.5px; transition: all 0.3s; border: none; cursor: pointer; }
+        .btn-orange:hover { background: var(--orange-dark); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(249,115,22,0.4); }
+        .btn-dark { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--dark-800); color: var(--white); padding: 1rem 2rem; border-radius: 8px; font-weight: 700; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.5px; border: 2px solid var(--dark-700); transition: all 0.3s; }
+        .btn-dark:hover { border-color: var(--orange); }
+        .hero-trust { display: flex; gap: 3rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.15); }
+        .hero-trust-item { text-align: center; }
+        .hero-trust-item .number { font-family: 'Barlow Condensed', sans-serif; font-size: 2.5rem; font-weight: 800; color: var(--orange); }
+        .hero-trust-item .label { color: rgba(255,255,255,0.6); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* SINCE BAR */
+        .since-bar { background: var(--dark); padding: 1.5rem 2rem; border-bottom: 3px solid var(--orange); }
+        .since-bar-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-around; flex-wrap: wrap; gap: 1.5rem; }
+        .since-item { display: flex; align-items: center; gap: 0.75rem; color: var(--white); }
+        .since-item .icon { font-size: 1.5rem; }
+        .since-item span { font-weight: 600; font-size: 0.95rem; }
+
+        /* SERVICOS */
+        .servicos { padding: 6rem 2rem; background: var(--gray-50); }
+        .servicos-inner { max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-label { display: inline-block; color: var(--orange); font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.75rem; }
+        .section-header h2 { font-family: 'Barlow Condensed', sans-serif; font-size: 2.8rem; color: var(--dark); text-transform: uppercase; margin-bottom: 1rem; }
+        .section-header p { color: var(--gray-600); max-width: 600px; margin: 0 auto; }
+        .servicos-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+        .servico-card { display: flex; gap: 1.5rem; background: var(--white); border-radius: 12px; padding: 2rem; box-shadow: 0 2px 15px rgba(0,0,0,0.06); transition: all 0.3s; border-left: 4px solid transparent; }
+        .servico-card:hover { border-left-color: var(--orange); transform: translateX(5px); }
+        .servico-card img { width: 120px; height: 120px; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
+        .servico-card h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--dark); text-transform: uppercase; margin-bottom: 0.5rem; }
+        .servico-card p { color: var(--gray-600); font-size: 0.9rem; }
+
+        /* POR QUE */
+        .porque { padding: 6rem 2rem; background: var(--dark); }
+        .porque-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .porque-img { border-radius: 12px; overflow: hidden; }
+        .porque-img img { width: 100%; height: 450px; object-fit: cover; }
+        .porque-text h2 { font-family: 'Barlow Condensed', sans-serif; font-size: 2.5rem; color: var(--white); text-transform: uppercase; margin-bottom: 2rem; }
+        .porque-text h2 em { font-style: normal; color: var(--orange); }
+        .porque-list { list-style: none; }
+        .porque-list li { display: flex; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); }
+        .porque-list li:last-child { border-bottom: none; }
+        .porque-list .check { color: var(--orange); font-weight: 700; font-size: 1.2rem; flex-shrink: 0; }
+        .porque-list strong { color: var(--white); }
+
+        /* DEPOIMENTOS */
+        .depoimentos { padding: 6rem 2rem; background: var(--gray-50); }
+        .depoimentos-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .dep-card { background: var(--white); border-radius: 12px; padding: 2rem; box-shadow: 0 2px 15px rgba(0,0,0,0.06); position: relative; }
+        .dep-card::before { content: '"'; position: absolute; top: 0.5rem; right: 1.5rem; font-size: 4rem; font-family: serif; color: var(--orange); opacity: 0.2; line-height: 1; }
+        .dep-stars { color: var(--yellow); margin-bottom: 1rem; font-size: 1.1rem; }
+        .dep-card p { color: var(--gray-600); font-size: 0.95rem; margin-bottom: 1.5rem; line-height: 1.7; }
+        .dep-author { font-weight: 700; color: var(--dark); }
+        .dep-source { color: var(--gray-400); font-size: 0.8rem; }
+
+        /* CTA */
+        .cta { padding: 6rem 2rem; background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 100%); text-align: center; }
+        .cta h2 { font-family: 'Barlow Condensed', sans-serif; font-size: 3rem; color: var(--white); text-transform: uppercase; margin-bottom: 1rem; }
+        .cta p { color: rgba(255,255,255,0.9); font-size: 1.1rem; max-width: 600px; margin: 0 auto 1.5rem; }
+        .cta-phones { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem; }
+        .cta-phone { font-family: 'Barlow Condensed', sans-serif; font-size: 2rem; font-weight: 800; color: var(--white); }
+        .cta-address { color: rgba(255,255,255,0.8); font-size: 1rem; }
+
+        /* FOOTER */
+        .footer { background: var(--dark); color: rgba(255,255,255,0.6); padding: 3rem 2rem 1.5rem; }
+        .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .footer-logo { font-family: 'Barlow Condensed', sans-serif; font-size: 1.3rem; font-weight: 800; color: var(--white); text-transform: uppercase; }
+        .footer-logo span { color: var(--orange); }
+        .footer p { font-size: 0.85rem; }
+
+        /* WHATSAPP FLOAT */
+        .wa-float { position: fixed; bottom: 2rem; right: 2rem; z-index: 999; width: 60px; height: 60px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(37,211,102,0.4); transition: transform 0.3s; animation: pulse 2s infinite; }
+        .wa-float:hover { transform: scale(1.1); }
+        .wa-float svg { width: 30px; height: 30px; fill: white; }
+        @keyframes pulse { 0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); } 50% { box-shadow: 0 4px 30px rgba(37,211,102,0.6); } }
+
+        .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: fixed; top: 0; right: 0; width: 280px; height: 100vh; background: var(--dark); flex-direction: column; padding: 5rem 2rem; gap: 1.5rem; }
+            .nav-links.active { display: flex; }
+            .hamburger { display: flex; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero-trust { flex-direction: column; gap: 1rem; }
+            .servicos-grid { grid-template-columns: 1fr; }
+            .servico-card { flex-direction: column; }
+            .servico-card img { width: 100%; height: 200px; }
+            .porque-inner { grid-template-columns: 1fr; }
+            .depoimentos-grid { grid-template-columns: 1fr; }
+            .since-bar-inner { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAV -->
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo"><span>Toninho</span> Oficina</a>
+            <div class="nav-links" id="navLinks">
+                <a href="#servicos">Serviços</a>
+                <a href="#porque">Diferenciais</a>
+                <a href="#depoimentos">Depoimentos</a>
+                <a href="#contato" class="nav-cta">Agendar</a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg"><img src="images/hero.jpg" alt="Toninho Oficina Mecânica"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-tag">&#9733; Desde 1983 no Pantanal</div>
+            <h1>Seu carro em <em>mãos experientes</em> há 42 anos</h1>
+            <p>Diagnóstico preciso, peças de qualidade e garantia de serviço. A oficina de confiança do Pantanal, Florianópolis.</p>
+            <div class="hero-btns">
+                <a href="tel:4832342448" class="btn-orange">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    (48) 3234-2448
+                </a>
+                <a href="#servicos" class="btn-dark">Ver Serviços</a>
+            </div>
+            <div class="hero-trust">
+                <div class="hero-trust-item">
+                    <div class="number">42</div>
+                    <div class="label">Anos de experiência</div>
+                </div>
+                <div class="hero-trust-item">
+                    <div class="number">235+</div>
+                    <div class="label">Avaliações Google</div>
+                </div>
+                <div class="hero-trust-item">
+                    <div class="number">10k+</div>
+                    <div class="label">Carros reparados</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SINCE BAR -->
+    <div class="since-bar">
+        <div class="since-bar-inner">
+            <div class="since-item">
+                <span class="icon">&#128736;</span>
+                <span>Mecânica Multimarcas</span>
+            </div>
+            <div class="since-item">
+                <span class="icon">&#128187;</span>
+                <span>Diagnóstico Eletrônico</span>
+            </div>
+            <div class="since-item">
+                <span class="icon">&#128170;</span>
+                <span>Garantia de Serviço</span>
+            </div>
+            <div class="since-item">
+                <span class="icon">&#9989;</span>
+                <span>Peças Originais</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SERVICOS -->
+    <section class="servicos" id="servicos">
+        <div class="servicos-inner">
+            <div class="section-header fade-in">
+                <span class="section-label">Nossos Serviços</span>
+                <h2>Manutenção completa para seu veículo</h2>
+                <p>Da revisão preventiva ao reparo complexo, fazemos tudo com precisão e compromisso.</p>
+            </div>
+            <div class="servicos-grid">
+                <div class="servico-card fade-in">
+                    <img src="images/diagnostico.jpg" alt="Diagnóstico Eletrônico">
+                    <div>
+                        <h3>Diagnóstico Eletrônico</h3>
+                        <p>Equipamentos de ponta para identificar qualquer problema com precisão. Scanner automotivo completo para todas as marcas.</p>
+                    </div>
+                </div>
+                <div class="servico-card fade-in">
+                    <img src="images/mecanico.jpg" alt="Retífica de Motor">
+                    <div>
+                        <h3>Retífica de Motor</h3>
+                        <p>Serviço completo de retífica com peças de qualidade. Devolvemos a potência original do seu motor com garantia.</p>
+                    </div>
+                </div>
+                <div class="servico-card fade-in">
+                    <img src="images/freio.jpg" alt="Freios">
+                    <div>
+                        <h3>Freios e Segurança</h3>
+                        <p>Troca de pastilhas, discos, lonas e tambores. Sua segurança é nossa prioridade número um.</p>
+                    </div>
+                </div>
+                <div class="servico-card fade-in">
+                    <img src="images/suspensao.jpg" alt="Suspensão">
+                    <div>
+                        <h3>Suspensão e Direção</h3>
+                        <p>Diagnóstico e reparo completo de suspensão, amortecedores, molas e sistema de direção.</p>
+                    </div>
+                </div>
+                <div class="servico-card fade-in">
+                    <img src="images/oleo.jpg" alt="Troca de Óleo">
+                    <div>
+                        <h3>Troca de Óleo e Filtros</h3>
+                        <p>Óleos das melhores marcas e filtros originais. Revisão preventiva que economiza no longo prazo.</p>
+                    </div>
+                </div>
+                <div class="servico-card fade-in">
+                    <img src="images/hero.jpg" alt="Injeção Eletrônica">
+                    <div>
+                        <h3>Injeção Eletrônica</h3>
+                        <p>Limpeza de bicos injetores, reparo de sensor e sistema de ignição. Economia de combustível garantida.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- POR QUE -->
+    <section class="porque" id="porque">
+        <div class="porque-inner">
+            <div class="porque-img fade-in">
+                <img src="images/mecanico.jpg" alt="Mecânico Toninho trabalhando">
+            </div>
+            <div class="porque-text fade-in">
+                <span class="section-label" style="color:var(--orange)">Por que Toninho?</span>
+                <h2>42 anos de <em>confiança</em> no Pantanal</h2>
+                <ul class="porque-list">
+                    <li>
+                        <span class="check">&#10003;</span>
+                        <span><strong>Desde 1983:</strong> Mais de 4 décadas de experiência em mecânica automotiva no bairro Pantanal.</span>
+                    </li>
+                    <li>
+                        <span class="check">&#10003;</span>
+                        <span><strong>Diagnóstico preciso:</strong> Equipamentos de última geração para encontrar o problema real sem trocar peças desnecessárias.</span>
+                    </li>
+                    <li>
+                        <span class="check">&#10003;</span>
+                        <span><strong>Garantia de serviço:</strong> Todo reparo tem garantia. Trabalhamos para que você volte satisfeito, não preocupado.</span>
+                    </li>
+                    <li>
+                        <span class="check">&#10003;</span>
+                        <span><strong>Preço justo:</strong> Orçamento transparente sem surpresas. Você aprova antes de qualquer serviço.</span>
+                    </li>
+                    <li>
+                        <span class="check">&#10003;</span>
+                        <span><strong>Todas as marcas:</strong> Atendemos carros nacionais e importados com a mesma qualidade.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section class="depoimentos" id="depoimentos">
+        <div class="section-header fade-in">
+            <span class="section-label">Depoimentos</span>
+            <h2>235+ avaliações no Google</h2>
+            <p>A confiança dos nossos clientes é o nosso maior patrimônio</p>
+        </div>
+        <div class="depoimentos-grid">
+            <div class="dep-card fade-in">
+                <div class="dep-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p>"Sempre levo meus carros no Toninho. Profissionalismo, preço justo e serviço impecável. Já são mais de 15 anos de confiança total."</p>
+                <div class="dep-author">João Ricardo M.</div>
+                <div class="dep-source">Google Reviews</div>
+            </div>
+            <div class="dep-card fade-in">
+                <div class="dep-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p>"Encontraram o problema do meu carro que 3 outras oficinas não acharam. Diagnóstico certeiro e reparo rápido. Super recomendo!"</p>
+                <div class="dep-author">Fernanda C.</div>
+                <div class="dep-source">Google Reviews</div>
+            </div>
+            <div class="dep-card fade-in">
+                <div class="dep-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p>"Oficina da antiga, onde o dono conhece você pelo nome. Atendimento honesto, sem empurrar peças desnecessárias. Nota 10!"</p>
+                <div class="dep-author">Carlos Eduardo S.</div>
+                <div class="dep-source">Google Reviews</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="contato">
+        <h2 class="fade-in">Agende seu serviço agora</h2>
+        <p class="fade-in">Ligue ou venha nos visitar. Orçamento sem compromisso para qualquer serviço.</p>
+        <div class="cta-phones fade-in">
+            <a href="tel:4832342448" class="cta-phone">(48) 3234-2448</a>
+            <a href="tel:48999718679" class="cta-phone">(48) 99971-8679</a>
+        </div>
+        <a href="tel:4832342448" class="btn-dark fade-in" style="background:var(--dark);border-color:var(--dark);display:inline-flex;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Ligar Agora
+        </a>
+        <p class="cta-address fade-in" style="margin-top:2rem;">
+            <strong style="color:var(--white)">Endereço:</strong> R. Dep. Antônio Edu Vieira, 615 - Pantanal, Florianópolis/SC
+        </p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-logo"><span>Toninho</span> Oficina Mecânica</div>
+            <p>&copy; 2024 Toninho Oficina Mecânica. Desde 1983 no Pantanal, Florianópolis.</p>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP -->
+    <a href="tel:48999718679" class="wa-float" aria-label="Ligar para a oficina">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    </a>
+
+    <script>
+        window.addEventListener('scroll', () => { document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50); });
+        document.getElementById('hamburger').addEventListener('click', () => { document.getElementById('navLinks').classList.toggle('active'); });
+        const observer = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }}); }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
